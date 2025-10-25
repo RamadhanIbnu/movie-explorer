@@ -73,7 +73,7 @@ export default async function MoviePage({ params }: { params: Promise<{ id: stri
             )}
             <div className="sm:flex-1">
               <div className="flex items-start justify-between gap-2">
-                <h1 className="text-2xl font-semibold leading-tight">{title}</h1>
+                <h1 className="text-2xl font-semibold leading-tight dark:text-zinc-50">{title}</h1>
                 <FavoriteButton movie={movieForFavorite} />
               </div>
               <div className="mt-2 flex flex-wrap items-center gap-3 text-sm text-zinc-600 dark:text-zinc-400">

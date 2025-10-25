@@ -1,36 +1,88 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Movie Explorer
 
-## Getting Started
+> A small Next.js app to browse, search and favorite movies using The Movie Database (TMDB) API.
 
-First, run the development server:
+This project demonstrates a modern Next.js App Router setup with Tailwind CSS, client-side state (Zustand), and efficient data fetching (SWR with infinite loading). It's intended as a sample/movie discovery UI you can extend.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+---
+
+## Features
+
+- Trending / discover movies (infinite scroll)
+- Search for movies
+- Movie detail pages with poster/backdrop
+- Favorites persisted in localStorage (via Zustand)
+- Dark / Light theme toggle (persists preference)
+- Responsive UI (mobile-friendly header with hamburger menu)
+
+---
+
+## Tech stack
+
+- Next.js (App Router)
+- React + TypeScript
+- Tailwind CSS
+- Zustand (persist middleware) for local state
+- SWR (useSWRInfinite) for client caching & pagination
+- TMDB (The Movie Database) as the data source
+
+---
+
+## Getting started
+
+Prerequisites
+
+- Node.js 18+ (or the version your Next.js setup requires)
+- A TMDB API key (create one at https://www.themoviedb.org/settings/api)
+
+1. Install dependencies
+
+```powershell
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Add environment variables
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Create a `.env.local` file at the project root with:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```text
+TMDB_API_KEY=your_tmdb_api_key_here
+```
 
-## Learn More
+3. Run the dev server
 
-To learn more about Next.js, take a look at the following resources:
+```powershell
+npm run dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Open http://localhost:3000 in your browser.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## Available scripts
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `npm run dev` — start development server
+- `npm run build` — build for production
+- `npm run start` — run the production server (after build)
+- `npm run lint` — run ESLint
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## Important files
+
+- `app/` — Next.js App Router pages and layout
+- `components/` — React components (NavBar, MovieCard, Infinite grid, etc.)
+- `store/` — Zustand stores (`favorites`, `theme`)
+- `lib/` — API helpers (TMDB helper)
+- `app/api/tmdb/*` — server API proxy routes for TMDB
+- `app/globals.css` & `tailwind.config.cjs` — styling
+
+---
+
+## TMDB attribution
+
+This product uses the TMDB API but is not endorsed or certified by TMDB.
+
+Please follow TMDB's API terms and attribution requirements if you deploy this publicly.
+
+---

@@ -46,7 +46,7 @@ export default function MovieCard({ movie }: { movie: Movie }) {
         )}
       </div>
       <div className="p-3">
-        <h3 className="line-clamp-2 text-sm font-semibold text-zinc-900 dark:text-zinc-100">{title}</h3>
+        <h3 className="line-clamp-2 text-sm font-semibold text-zinc-900 dark:text-zinc-50">{title}</h3>
         <div>
         {movie.release_date && (
           <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">{new Date(movie.release_date).getFullYear()}</p>

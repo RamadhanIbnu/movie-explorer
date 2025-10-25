@@ -48,10 +48,10 @@ export default function InfiniteMovieGrid({ q }: { q?: string | null }) {
   return (
     <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
       {!isSearching && (
-        <h2 className="mb-4 text-xl font-semibold">Trending this week</h2>
+        <h2 className="mb-4 text-xl font-semibold dark:text-amber-50">Trending this week</h2>
       )}
       {isSearching && (
-        <h2 className="mb-4 text-xl font-semibold">Search results</h2>
+        <h2 className="mb-4 text-xl font-semibold dark:text-amber-50">Search results</h2>
       )}
       {movies.length === 0 && isValidating ? (
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
